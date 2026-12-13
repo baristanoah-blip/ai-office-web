@@ -3,10 +3,10 @@
 
 window.AI_OFFICE_CONFIG = {
   // Google Cloud > OAuth 클라이언트(웹 애플리케이션)의 클라이언트 ID
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+  GOOGLE_CLIENT_ID: "971479972921-i4ngn5tavarmii1qsgi6o84t7uc1hjbn.apps.googleusercontent.com",
 
   // Render에 올린 릴레이 서버 주소 (끝에 / 없이)
-  RELAY_URL: "https://your-relay.onrender.com",
+  RELAY_URL: "https://ai-office-relay-1yeu.onrender.com",
 
   // 화면 설정(바꿔도 됩니다)
   DESK_POLL_MS: 25000, // 비서실 지시 탭 폴링
