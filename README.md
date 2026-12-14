@@ -4,9 +4,10 @@ GitHub Pages에 그대로 올리는 정적 프론트엔드입니다. 빌드 단�
 
 ```
 index.html   화면 구조(로그인 게이트 + 탭 2개)
-app.js       로그인·폴링·렌더링 로직
+app.js       로그인·폴링·렌더링 로직(메시지는 textContent로만 표시)
 style.css    스타일(390px 모바일까지 대응)
 config.js    클라이언트 ID·릴레이 주소 (비밀값 없음)
+check-static.py  HTML 주입 통로 0건·비밀값 패턴 정적 검사
 ```
 
 ## 설정
@@ -25,7 +26,17 @@ window.AI_OFFICE_CONFIG = {
 ```
 
 > **비밀값 금지.** 여기에는 클라이언트 ID(공개 값)와 릴레이 주소만 둡니다.
-> `RELAY_SHARED_KEY`·세션 키·구글 시크릿은 절대 넣지 않습니다.
+> `MUSE_API_KEY`·`PICKLE_API_KEY`·세션 키·구글 시크릿은 절대 넣지 않습니다.
+
+## 정적 검사
+
+```bash
+python3 check-static.py          # 사람이 읽는 요약(위반 시 exit 1)
+python3 check-static.py --json   # 기계용 JSON
+```
+
+`innerHTML`·`outerHTML`·`insertAdjacentHTML`·`document.write`·`eval`이 0건인지,
+메시지를 `textContent`로만 넣는지, `ghp_`·`rnd_`·`AIza` 같은 비밀값 패턴이 없는지 확인합니다.
 
 Google Cloud 콘솔 → **API 및 서비스 → 사용자 인증 정보 → OAuth 클라이언트(웹 애플리케이션)** 의
 **승인된 JavaScript 원본**에 Pages 주소(`https://<아이디>.github.io`)를 추가해야 로그인 버튼이 동작합니다.

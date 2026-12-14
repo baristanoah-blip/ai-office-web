@@ -320,7 +320,7 @@
   }
 
   function renderDesk() {
-    el.deskList.innerHTML = "";
+    el.deskList.replaceChildren();
     el.deskCount.textContent = String(state.desk.length);
     el.deskEmpty.hidden = state.desk.length > 0;
 
@@ -494,7 +494,7 @@
     const pinnedToBottom =
       el.feed.scrollHeight - el.feed.scrollTop - el.feed.clientHeight < 80;
 
-    el.feed.innerHTML = "";
+    el.feed.replaceChildren();
     el.feedEmpty.hidden = feed.length > 0;
     el.untidy.disabled = !state.tidied || feed.length <= TIDY_KEEP;
 
